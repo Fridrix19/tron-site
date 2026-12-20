@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRON cyber lounge — компьютерный клуб и кальян-бар на Лесном · Санкт-Петербург</title>
+<meta name="description" content="TRON cyber lounge на Лесном проспекте, 69: RTX 5070, мониторы 2K до 300 Гц, PS5 и Xbox на 4K-экранах, кальяны и кухня. Круглосуточно. Все цены и калькулятор вечера.">
+<meta name="theme-color" content="#060608">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Jura:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 76'%3E%3Cpath fill='%23f2a233' d='M50 16 72 64H66L50 42 34 64H28ZM50 50 69 69H31ZM28.6 27 39 38.5 28.6 60ZM71.4 27 61 38.5 71.4 60Z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#060608;--bg2:#0c0c10;--bg3:#14141a;
+  --tx:#f2f2f5;--mut:#8d8d99;--dim:#55555f;
+  --ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.16);
+  --acc:#4d84ff;--acc-rgb:77,132,255;--acc-ink:#020818;
+  --disp:"Dela Gothic One",Impact,sans-serif;--tech:"Jura",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,4vw,72px);--max:1600px;--ease:cubic-bezier(.2,.7,.15,1);
+}
+html.lounge{--acc:#f2a233;--acc-rgb:242,162,51;--acc-ink:#1e1000}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.boot-on{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+::selection{background:var(--acc);color:var(--acc-ink)}
+.acc,.acc-c{color:var(--acc);transition:color .6s}
+.lbl{font:700 12px/1 var(--tech);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+main,footer{overflow-x:clip}
+
+/* boot */
+.boot{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
+.boot.done{opacity:0;visibility:hidden}
+.boot .in{width:min(420px,80vw);text-align:center}
+.boot svg{width:84px;height:84px;margin:0 auto 28px;color:#fff}
+.boot .t{display:flex;justify-content:space-between;font:700 12px/1 var(--tech);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.boot .t b{color:var(--tx);font-family:var(--mono);font-weight:500}
+.boot .bar{height:2px;background:var(--ln);margin-top:14px;overflow:hidden}
+.boot .bar i{display:block;height:100%;width:0;background:var(--acc)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(6,6,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--ln)}
+.nav{display:flex;align-items:center;gap:40px;height:76px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:34px;color:#fff}
+.brand b{font:400 20px/1 var(--disp);letter-spacing:.06em}
+.brand small{display:block;font:700 9.5px/1 var(--tech);letter-spacing:.32em;color:var(--mut);margin-top:5px}
+.nav ul{display:flex;gap:30px;list-style:none;margin-left:auto}
+.nav ul a{font:700 13px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:#c9c9d2;transition:color .2s}
+.nav ul a:hover{color:var(--acc)}
+.mode{position:relative;display:flex;height:40px;padding:3px;border:1px solid var(--ln2);border-radius:999px;background:rgba(255,255,255,.03)}
+.mode button{position:relative;z-index:1;padding:0 16px;font:700 11.5px/1 var(--tech);letter-spacing:.16em;color:var(--mut);transition:color .3s}
+.mode button.on{color:var(--acc-ink)}
+.mode i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--acc);transition:transform .5s var(--ease),background .6s}
+html.lounge .mode i{transform:translateX(100%)}
+.call{font:500 14px/1 var(--mono);color:var(--tx);white-space:nowrap}
+.call:hover{color:var(--acc)}
+.burger{display:none}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 30px;font:400 15px/1 var(--disp);letter-spacing:.04em;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s,transform .15s;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.btn:active{transform:scale(.98)}
+.btn-a{background:var(--acc);color:var(--acc-ink)}
+.btn-a:hover{background:#fff}
+.btn-g{background:rgba(255,255,255,.07);color:var(--tx)}
+.btn-g:hover{background:rgba(255,255,255,.14)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-3;background-position:center;background-size:cover;filter:saturate(1.1) brightness(.55)}
+#smoke{position:absolute;inset:0;z-index:-2;width:100%;height:100%;display:block;mix-blend-mode:screen}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,6,8,.9),rgba(6,6,8,.45) 55%,rgba(6,6,8,.15)),linear-gradient(0deg,var(--bg),rgba(6,6,8,0) 35%)}
+.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding-top:120px;padding-bottom:40px}
+.eyebrow{display:flex;align-items:center;gap:14px}
+.eyebrow .st{display:inline-flex;align-items:center;gap:8px;height:26px;padding:0 10px;border:1px solid rgba(var(--acc-rgb),.5);color:var(--acc);font:700 11px/1 var(--tech);letter-spacing:.18em}
+.eyebrow .st i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.hero h1{font:400 clamp(40px,min(6.9vw,12.5vh),150px)/.92 var(--disp);letter-spacing:-.01em;margin-top:26px;text-transform:uppercase}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln span{display:inline-block}
+.hero h1 .ln.a span{color:transparent;-webkit-text-stroke:2px var(--acc);transition:-webkit-text-stroke-color .6s}
+.hero .lead{max-width:540px;margin-top:30px;color:#c4c4cc;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.crown{width:clamp(220px,24vw,420px);color:#fff;opacity:.95}
+.crown .glint{stroke:var(--acc);transition:stroke .6s}
+.board{position:relative;z-index:2;border-top:1px solid var(--ln2);background:rgba(6,6,8,.8);backdrop-filter:blur(8px)}
+.board .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.board .wrap>div{padding:20px 22px 22px;border-left:1px solid var(--ln)}
+.board .wrap>div:first-child{border-left:0;padding-left:0}
+.board b{display:block;font:400 clamp(22px,2vw,34px)/1 var(--disp);margin-top:12px}
+.board small{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+.swap{transition:opacity .35s,transform .35s var(--ease)}
+.swap.out{opacity:0;transform:translateY(10px)}
+
+/* sections */
+.sec{padding:clamp(96px,10vw,176px) 0;position:relative}
+.sh{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:clamp(44px,5vw,80px)}
+.sh .lbl{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.sh .lbl b{color:var(--acc);font-family:var(--mono);font-weight:500;letter-spacing:.06em;transition:color .6s}
+h2{font:400 clamp(40px,5.4vw,104px)/.92 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+.sh p{color:var(--mut);font-size:17px;max-width:520px;justify-self:end}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ticker */
+.ticker{background:var(--acc);color:var(--acc-ink);overflow:hidden;transform:rotate(-1.4deg) scale(1.03);margin:-8px 0;position:relative;z-index:3;transition:background .6s}
+.ticker .tr{display:flex;width:max-content;animation:mq 46s linear infinite}
+.ticker span{display:flex;align-items:center;gap:28px;padding:18px 28px 18px 0;font:400 clamp(16px,1.5vw,24px)/1 var(--disp);white-space:nowrap;text-transform:uppercase}
+.ticker span i{width:16px;height:16px;flex:none;background:currentColor;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ranks (zones) */
+.ranks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid var(--ln2)}
+.rk{position:relative;padding:28px 24px 30px;border-right:1px solid var(--ln);text-align:left;transition:background .3s;min-height:290px;display:flex;flex-direction:column}
+.rk:last-child{border-right:0}
+.rk .lv{font:500 12px/1 var(--mono);color:var(--mut)}
+.rk .bars{display:flex;gap:4px;margin-top:18px}
+.rk .bars i{width:14px;height:22px;background:var(--ln2);transform:skewX(-14deg);transition:background .3s}
+.rk .bars i.f{background:var(--acc)}
+.rk h3{font:400 clamp(22px,1.8vw,30px)/1 var(--disp);text-transform:uppercase;margin-top:26px}
+.rk p{color:var(--mut);font-size:14px;margin-top:10px;line-height:1.5}
+.rk .pr{margin-top:auto;padding-top:24px;font:400 clamp(26px,2.2vw,38px)/1 var(--disp)}
+.rk .pr small{font:500 13px/1 var(--mono);color:var(--mut);margin-left:6px}
+.rk:hover,.rk.on{background:rgba(var(--acc-rgb),.07)}
+.rk.on::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--acc)}
+.rk-photo{display:grid;grid-template-columns:1.3fr 1fr;gap:0;margin-top:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.rk-photo figure{position:relative;height:clamp(300px,32vw,520px);overflow:hidden}
+.rk-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.rk-photo .tx{padding:clamp(28px,3vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rk-photo .tx h3{font:400 clamp(30px,3vw,52px)/1 var(--disp);text-transform:uppercase}
+.rk-photo .tx ul{list-style:none;display:grid;gap:0;border-top:1px solid var(--ln)}
+.rk-photo .tx li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.rk-photo .tx li span{color:var(--mut)}
+.rk-photo .tx li b{font-weight:500;text-align:right}
+
+/* tour (3D) */
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border:1px solid var(--ln2);background:var(--bg2)}
+.stage{position:relative;height:min(78vh,760px);min-height:520px;overflow:hidden;cursor:grab}
+.stage:active{cursor:grabbing}
+#tourCv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}
+#tourCv.on{opacity:1}
+.vtabs{position:absolute;left:20px;top:20px;z-index:3;display:flex;gap:4px;padding:4px;background:rgba(6,6,8,.75);backdrop-filter:blur(8px);border:1px solid var(--ln)}
+.vtabs button{height:40px;padding:0 16px;font:700 12px/1 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);transition:background .25s,color .25s}
+.vtabs button.on{background:var(--acc);color:var(--acc-ink)}
+.vzoom{position:absolute;left:20px;bottom:20px;z-index:3;display:flex;gap:4px}
+.vzoom button{width:42px;height:42px;background:rgba(6,6,8,.75);border:1px solid var(--ln2);font:500 20px/1 var(--mono)}
+.vhud{position:absolute;right:20px;bottom:20px;z-index:3;text-align:right;pointer-events:none}
+.vhud .lbl{display:block}
+.vhud b{display:block;font:400 clamp(26px,2.6vw,44px)/1 var(--disp);text-transform:uppercase;margin-top:8px}
+.vhud .hint{display:block;margin-top:10px;font:500 11px/1 var(--mono);color:var(--mut)}
+.vload{position:absolute;inset:0;display:grid;place-items:center;font:700 12px/1 var(--tech);letter-spacing:.2em;color:var(--mut);transition:opacity .6s}
+.vload.hide{opacity:0;pointer-events:none}
+.pins{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s}
+.pins.on{opacity:1}
+.pin{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(6,6,8,.8);border:1px solid var(--acc);color:var(--acc);font:500 10.5px/28px var(--mono);text-align:center;pointer-events:auto;transition:background .2s,color .2s,opacity .3s}
+.pin.on,.pin:hover{background:var(--acc);color:var(--acc-ink)}
+.pin.off{opacity:0;pointer-events:none}
+.vcard{position:absolute;z-index:4;width:260px;padding:16px 18px;background:rgba(6,6,8,.92);border:1px solid var(--ln2);border-left:3px solid var(--acc);opacity:0;pointer-events:none;transition:opacity .25s}
+.vcard.on{opacity:1}
+.vcard .mono{font:500 11px/1 var(--mono);color:var(--acc)}
+.vcard b{display:block;font:400 18px/1.1 var(--disp);margin-top:8px;text-transform:uppercase}
+.vcard ul{list-style:none;margin-top:10px;font-size:14px;color:#c8c8d0}
+.vcard em{display:block;margin-top:8px;font-size:13px;color:var(--mut);font-style:normal}
+.legend{border-left:1px solid var(--ln2);padding:24px;display:flex;flex-direction:column}
+.legend .lh .mono{font:500 11px/1 var(--mono);color:var(--mut)}
+.legend .lh b{display:block;font:400 24px/1.05 var(--disp);text-transform:uppercase;margin-top:10px}
+.legend ol{list-style:none;margin:20px 0;border-top:1px solid var(--ln)}
+.legend li button{display:flex;gap:14px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--ln);transition:color .2s}
+.legend li button i{font:500 11px/20px var(--mono);color:var(--acc);font-style:normal}
+.legend li button span{font-weight:600;font-size:15px}
+.legend li button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.legend li button.on span{color:var(--acc)}
+.legend .btn{margin-top:auto}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--ln2)}
+.calc .ctl{padding:clamp(24px,3vw,48px);display:grid;gap:32px}
+.calc .ctl>div>.lbl{display:block;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:44px;padding:0 18px;border:1px solid var(--ln2);font:700 13px/1 var(--tech);letter-spacing:.1em;text-transform:uppercase;color:#cfcfd6;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--acc);color:var(--tx)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip[disabled]{opacity:.3;pointer-events:none}
+.calc .out{position:relative;padding:clamp(24px,3vw,48px);background:var(--bg3);border-left:1px solid var(--ln2);display:flex;flex-direction:column;overflow:hidden}
+.calc .out .big{font:400 clamp(64px,7vw,128px)/.9 var(--disp);margin-top:18px;font-variant-numeric:tabular-nums}
+.calc .out .big small{font:500 20px/1 var(--mono);color:var(--mut);margin-left:8px}
+.calc .out .per{margin-top:16px;color:var(--mut);font:500 14px/1.5 var(--mono)}
+.calc .out .per b{color:var(--acc);font-weight:500}
+.calc .out .what{margin-top:24px;padding-top:20px;border-top:1px solid var(--ln);font-size:15px;color:#cfcfd6}
+.calc .out .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:28px}
+.calc .out .ghost-n{position:absolute;right:-10px;top:-20px;font:400 220px/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.05);pointer-events:none}
+.copied{font:500 12px/1 var(--mono);color:var(--acc);opacity:0;transition:opacity .3s;align-self:center}
+.copied.on{opacity:1}
+
+/* promos */
+.promos{border-top:1px solid var(--ln2)}
+.pm{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,1.3fr) minmax(0,1.1fr) auto;align-items:center;gap:40px;padding:32px 0;border-bottom:1px solid var(--ln2);transition:background .3s,padding .3s}
+.pm .v{font:400 clamp(44px,4.6vw,84px)/.9 var(--disp);font-variant-numeric:tabular-nums}
+.pm .v small{display:block;font:700 12px/1.2 var(--tech);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.pm h3{font:400 clamp(20px,1.7vw,28px)/1.1 var(--disp);text-transform:uppercase}
+.pm h3 .lbl{display:block;margin-bottom:10px}
+.pm p{color:var(--mut);font-size:15px}
+.pm .go{width:52px;height:52px;border:1px solid var(--ln2);display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+.pm:hover .go{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.pm:hover{background:linear-gradient(90deg,rgba(var(--acc-rgb),.07),transparent 70%)}
+
+/* lounge */
+.lng{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,24px)}
+.lng figure{position:relative;overflow:hidden;background:var(--bg2)}
+.lng img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.lng figure:hover img{transform:scale(1.04)}
+.lng figcaption{position:absolute;left:20px;bottom:18px;font:700 12px/1 var(--tech);letter-spacing:.16em;text-transform:uppercase;background:rgba(6,6,8,.8);padding:8px 10px}
+.lng .l1{grid-column:1/8;height:clamp(320px,36vw,600px)}
+.lng .l2{grid-column:8/13;height:clamp(320px,36vw,600px)}
+.lng .tx{grid-column:1/6;padding-top:24px}
+.lng .tx p{color:#c4c4cc;font-size:18px;margin-top:20px}
+.lng .feat{grid-column:7/13;padding-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ln)}
+.lng .feat div{padding:20px 20px 20px 0;border-bottom:1px solid var(--ln)}
+.lng .feat b{display:block;font:400 20px/1.1 var(--disp);text-transform:uppercase}
+.lng .feat span{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 18px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;cursor:grab}
+.gal figure{flex:none;width:clamp(260px,28vw,460px);height:clamp(340px,36vw,580px);scroll-snap-align:start;position:relative;overflow:hidden}
+.gal figure:nth-child(even){width:clamp(220px,22vw,360px)}
+.gal img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gal figcaption{position:absolute;left:16px;bottom:14px;font:500 11px/1 var(--mono);color:#ddd;background:rgba(6,6,8,.75);padding:7px 9px}
+
+/* reviews */
+.rate{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,72px);align-items:end;margin-bottom:48px}
+.rate .v{font:400 clamp(96px,11vw,200px)/.8 var(--disp)}
+.rate .v span{font-size:.3em;color:var(--acc);vertical-align:1.6em;margin-left:10px}
+.rate p{color:var(--mut);font-size:18px;max-width:480px}
+.rate p b{color:var(--tx);font-weight:600}
+.rvw{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rvw .tr{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.rvw:hover .tr{animation-play-state:paused}
+.rvw blockquote{width:380px;flex:none;padding:26px;border:1px solid var(--ln2);background:var(--bg2)}
+.rvw blockquote p{font-size:17px;line-height:1.5}
+.rvw blockquote footer{margin-top:18px;display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--mut)}
+.rvw blockquote footer b{color:var(--acc);font-weight:500}
+
+/* contacts */
+.cnt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--ln2)}
+.cnt .map{min-height:480px;background:var(--bg2)}
+.cnt iframe{width:100%;height:100%;border:0;filter:grayscale(.3) invert(.92) hue-rotate(180deg) contrast(.9)}
+.cnt .tx{padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--ln2)}
+.cnt h3{font:400 clamp(30px,3vw,52px)/1 var(--disp);text-transform:uppercase}
+.cnt dl{display:grid;grid-template-columns:auto 1fr;gap:0}
+.cnt dt,.cnt dd{padding:14px 0;border-bottom:1px solid var(--ln)}
+.cnt dt{color:var(--mut);font:700 12px/1.6 var(--tech);letter-spacing:.14em;text-transform:uppercase;padding-right:24px}
+.cnt dd a:hover{color:var(--acc)}
+.cnt .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+/* footer */
+footer{padding:80px 0 120px;border-top:1px solid var(--ln)}
+footer .huge{font:400 clamp(80px,22vw,420px)/.8 var(--disp);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);white-space:nowrap;user-select:none;position:relative}
+footer .huge span{position:absolute;inset:0;color:var(--acc);-webkit-text-stroke:0;clip-path:circle(0 at var(--fx,50%) var(--fy,50%));transition:clip-path .5s var(--ease)}
+footer .huge:hover span{clip-path:circle(160px at var(--fx,50%) var(--fy,50%))}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;color:var(--mut);font-size:14px}
+footer nav{display:flex;gap:24px}
+footer nav a:hover{color:var(--acc)}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:1280px){.ranks{grid-template-columns:repeat(3,1fr)}.rk:nth-child(3){border-right:0}.rk:nth-child(n+4){border-top:1px solid var(--ln)}.nav ul{gap:20px}.call{display:none}}
+@media (max-width:1100px){
+  .nav ul{display:none}
+  .hero-in{grid-template-columns:1fr}.crown{display:none}
+  .board .wrap{grid-template-columns:repeat(3,1fr)}.board .wrap>div:nth-child(n+4){border-top:1px solid var(--ln)}.board .wrap>div:nth-child(4){border-left:0;padding-left:0}
+  .viewer{grid-template-columns:1fr}.legend{border-left:0;border-top:1px solid var(--ln2)}
+  .calc{grid-template-columns:1fr}.calc .out{border-left:0;border-top:1px solid var(--ln2)}
+  .pm{grid-template-columns:1fr 1.4fr;gap:16px 32px}.pm p{grid-column:2}.pm .go{display:none}
+  .cnt{grid-template-columns:1fr}.cnt .tx{border-left:0;border-top:1px solid var(--ln2)}
+  .lng .l1,.lng .l2{grid-column:span 12}.lng .tx,.lng .feat{grid-column:span 12}
+  .rk-photo{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .nav{height:64px;gap:12px}.brand small{display:none}.mode{margin-left:auto}.mode button{padding:0 12px;font-size:10.5px}
+  .hero-in{padding-top:96px}
+  .hero h1{font-size:9.4vw}.hero h1 .ln.a span{-webkit-text-stroke:1.5px var(--acc)}
+  .hero .lead{font-size:16px}.hero .cta .btn{flex:1}
+  .board .wrap{grid-template-columns:1fr 1fr}.board .wrap>div{padding:16px 14px 18px}.board .wrap>div:nth-child(odd){border-left:0;padding-left:0}.board .wrap>div:nth-child(4){border-left:1px solid var(--ln);padding-left:14px}.board .wrap>div:nth-child(n+3){border-top:1px solid var(--ln)}.board .wrap>div:last-child{grid-column:1/-1}
+  .sh{grid-template-columns:1fr;gap:18px}.sh p{justify-self:start}
+  h2{font-size:10.6vw}
+  .ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.rk{min-height:0;padding:22px 16px 24px;border-right:1px solid var(--ln)!important;border-top:1px solid var(--ln)}.rk:nth-child(even){border-right:0!important}
+  .stage{height:62vh;min-height:420px}.vtabs{left:10px;right:10px;top:10px;overflow-x:auto}.vtabs button{padding:0 12px;flex:none}.vhud{display:none}.vcard{left:10px!important;right:10px;bottom:62px;top:auto!important;width:auto}
+  .pm{grid-template-columns:1fr;gap:10px}.pm p{grid-column:1}
+  .rate{grid-template-columns:1fr;gap:16px}
+  .rvw blockquote{width:300px}
+  .lng .feat{grid-template-columns:1fr}
+  .cnt dl{grid-template-columns:1fr}.cnt dt{border:0;padding-bottom:0}
+  footer{padding-bottom:140px}
+  .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:90;gap:6px}
+  .mbar a{flex:1;height:54px;display:grid;place-items:center;font:400 14px/1 var(--disp);background:rgba(6,6,8,.9);border:1px solid var(--ln2);backdrop-filter:blur(10px)}
+  .mbar a.a{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#e0952c"/><stop offset="1" stop-color="#7a3d12"/></linearGradient>
+  </defs>
+  <symbol id="crown" viewBox="0 0 100 76">
+    <circle cx="50" cy="10.5" r="3.4"/><circle cx="27" cy="22.5" r="3.1"/><circle cx="73" cy="22.5" r="3.1"/><circle cx="14.5" cy="36" r="3.1"/><circle cx="85.5" cy="36" r="3.1"/>
+    <path d="M50 16 72 64H66L50 42 34 64H28Z"/><path d="M50 50 69 69H31Z"/>
+    <path d="M28.6 27 39 38.5 28.6 60Z"/><path d="M71.4 27 61 38.5 71.4 60Z"/>
+    <path d="M16.5 40.5 26.8 44.5V62Z"/><path d="M83.5 40.5 73.2 44.5V62Z"/>
+  </symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="in">
+    <svg viewBox="0 0 100 76" fill="currentColor"><use href="#crown"/></svg>
+    <div class="t"><span id="bootT">Загрузка реальности</span><b id="bootN">0%</b></div>
+    <div class="bar"><i id="bootB"></i></div>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="TRON cyber lounge"><svg viewBox="0 0 100 76" fill="currentColor"><use href="#crown"/></svg><span><b>TRON</b><small>CYBER LOUNGE</small></span></a>
+    <ul>
+      <li><a href="#zones">Зоны</a></li>
+      <li><a href="#tour">3D-тур</a></li>
+      <li><a href="#prices">Цены</a></li>
+      <li><a href="#promo">Акции</a></li>
+      <li><a href="#lounge">Лаунж</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="mode" id="mode" role="group" aria-label="Режим сайта"><i></i><button class="on" data-m="cyber">CYBER</button><button data-m="lounge">LOUNGE</button></div>
+    <a class="call" href="tel:+79111043434">+7 911 104-34-34</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="ph" id="heroPh"></div>
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow"><span class="st"><i></i>24/7</span><span class="lbl">Лесной проспект, 69 · м. Лесная</span></div>
+        <h1 id="h1"><span class="ln"><span data-c="Загрузи" data-l="Выдохни">Загрузи</span></span><span class="ln a"><span data-c="новую" data-l="после">новую</span></span><span class="ln"><span data-c="реальность" data-l="катки">реальность</span></span></h1>
+        <p class="lead swap" id="lead" data-c="Компьютерный клуб на Лесном: RTX 5070, мониторы 2K до 300 Гц, PS5 и Xbox на 4K-экранах. Открыто круглосуточно" data-l="Тот же клуб, другая скорость: авторские кальяны к месту, кухня, холодное пиво и диваны у консолей">Компьютерный клуб на Лесном: RTX 5070, мониторы 2K до 300 Гц, PS5 и Xbox на 4K-экранах. Открыто круглосуточно</p>
+        <div class="cta">
+          <a class="btn btn-a" href="#prices">Посчитать вечер<svg><use href="#arr"/></svg></a>
+          <a class="btn btn-g" href="#tour">3D-тур по клубу</a>
+        </div>
+      </div>
+      <svg class="crown" id="bigCrown" viewBox="0 0 100 76" fill="url(#gold)" aria-hidden="true"><use href="#crown"/></svg>
+    </div>
+    <div class="board">
+      <div class="wrap">
+        <div><span class="lbl">Видеокарта</span><b>RTX 5070</b><small>во всех зонах</small></div>
+        <div><span class="lbl">Мониторы</span><b>до 300 Гц</b><small>2K на кронштейнах</small></div>
+        <div><span class="lbl">Консоли</span><b>PS5 · Xbox</b><small>4K-экраны 50″ и 65″</small></div>
+        <div><span class="lbl">Яндекс Карты</span><b>5,0 ★</b><small>411 оценок · Хорошее место 2026</small></div>
+        <div><span class="lbl">Сейчас в СПб</span><b class="num" id="clock">—</b><small>мы открыты</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="tr" id="ticker"></div></div>
+
+  <section class="sec" id="zones">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>01</b>Зоны</div><h2 class="rv">Выбери<br><span class="o">свой ранг</span></h2></div>
+        <p class="rv">Пять компьютерных зон — от Comfort до приватной Elite — и консольные кабинки. Чем выше ранг, тем быстрее монитор и тише вокруг.</p>
+      </div>
+      <div class="ranks rv" id="ranks"></div>
+      <div class="rk-photo rv">
+        <figure><img id="rkImg" alt="Зал TRON cyber lounge"></figure>
+        <div class="tx"><span class="lbl" id="rkLv">—</span><h3 id="rkT">—</h3><ul id="rkL"></ul><a class="btn btn-a" href="#prices" id="rkGo" style="align-self:flex-start">Посчитать эту зону<svg><use href="#arr"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tour" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>02</b>3D-тур</div><h2 class="rv">Покрути<br><span class="o">клуб</span></h2></div>
+        <p class="rv">Зал с открытыми корпусами на полках, консольная кабинка и лаунж с кальяном. Тяни, чтобы вращать, жми на точки — покажем, что где стоит. Переключи CYBER / LOUNGE — комната сменит свет.</p>
+      </div>
+      <div class="viewer rv">
+        <div class="stage" id="stage">
+          <canvas id="tourCv" aria-label="3D-модель клуба"></canvas>
+          <div class="pins" id="pins"></div>
+          <div class="vcard" id="vcard"></div>
+          <div class="vtabs" id="vtabs"><button class="on" data-r="hall">Зал ПК</button><button data-r="cons">Консоли</button><button data-r="lounge">Лаунж</button></div>
+          <div class="vzoom"><button id="zIn" aria-label="Приблизить">+</button><button id="zOut" aria-label="Отдалить">−</button></div>
+          <div class="vhud"><span class="lbl" id="vwhere">Лесной, 69</span><b id="vname">Зал ПК</b><span class="hint">тяни — вращать · точки — детали</span></div>
+          <div class="vload" id="vload">ЗАГРУЖАЕМ КОМНАТУ…</div>
+        </div>
+        <aside class="legend" id="legend"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prices" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>03</b>Цены</div><h2 class="rv">Посчитай<br><span class="o">свой вечер</span></h2></div>
+        <p class="rv">Все тарифы клуба в одном месте: выбери зону, день и сколько играешь — цена посчитается сразу. Цены из прайса на Яндекс Картах.</p>
+      </div>
+      <div class="calc rv">
+        <div class="ctl">
+          <div><span class="lbl">Зона</span><div class="chips" id="cZone"></div></div>
+          <div><span class="lbl">День</span><div class="chips" id="cDay"><button class="chip on" data-v="wd">Будни</button><button class="chip" data-v="we">Выходные</button></div></div>
+          <div><span class="lbl" id="cPkgL">Сколько играешь</span><div class="chips" id="cPkg"></div></div>
+          <div id="cPplW" hidden><span class="lbl">Сколько вас</span><div class="chips" id="cPpl"><button class="chip on" data-v="0">1–2</button><button class="chip" data-v="1">3–4</button><button class="chip" data-v="2">5–6</button></div></div>
+        </div>
+        <div class="out">
+          <span class="ghost-n" aria-hidden="true">₽</span>
+          <span class="lbl">Итого</span>
+          <div class="big"><span id="oP" class="num">0</span><small>₽</small></div>
+          <div class="per" id="oPer">—</div>
+          <div class="what" id="oW">—</div>
+          <div class="act">
+            <a class="btn btn-a" href="https://t.me/troncyberlounge" target="_blank" rel="noopener">Забронировать в Telegram</a>
+            <button class="btn btn-g" id="oCopy">Скопировать заявку</button>
+            <span class="copied" id="oOk">Скопировано</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="promo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>04</b>Акции и комбо</div><h2 class="rv">Больше<br><span class="o">за те же</span></h2></div>
+        <p class="rv">Пакеты на утро и ночь, комбо с кальяном и акции клуба. Подробности и запись — у администратора или в Telegram.</p>
+      </div>
+      <div class="promos" id="promos"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="lounge" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>05</b>Лаунж</div><h2 class="rv">Катка<br><span class="o">в дыму</span></h2></div>
+        <p class="rv">TRON — это ещё и кальян-бар с кухней. Кальян приносят прямо к компьютеру, а после игры можно пересесть на диван к консолям.</p>
+      </div>
+      <div class="lng">
+        <figure class="l1 rv"><img src="https://avatars.mds.yandex.net/get-altay/15502563/2a00000195b3b3350484230e5acbddfcdb43/XXXL" alt="Лаунж с диванами и кальяном" loading="lazy"><figcaption>Лаунж · кальяны</figcaption></figure>
+        <figure class="l2 rv"><img src="https://avatars.mds.yandex.net/get-altay/18748727/2a0000019c249f94606c30a6abd02793e31a/XXXL" alt="PS5 и большой экран" loading="lazy"><figcaption>PS5 · 4K</figcaption></figure>
+        <div class="tx rv"><span class="lbl">Что есть</span><p>Авторские кальяны — от классики до премиальных миксов, кухня с шавермой, бургерами и крыльями, холодное пиво и чай. Летом работает терраса, на экранах — спортивные трансляции.</p></div>
+        <div class="feat rv">
+          <div><b>Кальян к ПК</b><span>Не нужно вставать из-за компа</span></div>
+          <div><b>Кухня</b><span>Шаверма, бургеры, сэндвичи, крылья</span></div>
+          <div><b>Бар</b><span>Холодное пиво, чай, напитки</span></div>
+          <div><b>Кнопка вызова</b><span>Администратор подойдёт к месту</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>06</b>Внутри</div><h2 class="rv">Как это<br><span class="o">выглядит</span></h2></div>
+        <p class="rv">Синий неон, корпуса со стеклом на полках, красные кабинки и бирюзовые консольные боксы. Листай вбок.</p>
+      </div>
+    </div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section class="sec" id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="rate rv">
+        <div class="v">5,0<span>★</span></div>
+        <p><b>411 оценок и 326 отзывов</b> на Яндекс Картах и значок «Хорошее место 2026». Вот что пишут гости:</p>
+        <a class="btn btn-g" href="https://yandex.ru/maps/org/tron_cyber_lounge/43806270638/reviews/" target="_blank" rel="noopener">Все отзывы<svg><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div class="rvw rv"><div class="tr" id="rvw"></div></div>
+  </section>
+
+  <section class="sec" id="contacts" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <div><div class="lbl"><b>07</b>Контакты</div><h2 class="rv">Лесной, 69.<br><span class="o">24/7</span></h2></div>
+      </div>
+      <div class="cnt rv">
+        <div class="map"><iframe title="TRON cyber lounge на карте" data-src="https://yandex.ru/map-widget/v1/?oid=43806270638&ol=biz&z=16"></iframe></div>
+        <div class="tx">
+          <h3>Лесной проспект, 69</h3>
+          <dl>
+            <dt>Метро</dt><dd>Лесная, 360 м</dd>
+            <dt>Вход</dt><dd>С улицы, по лестнице вниз — ищи вывеску TRON</dd>
+            <dt>Режим</dt><dd>Круглосуточно, без выходных</dd>
+            <dt>Телефон</dt><dd><a href="tel:+79111043434">+7 (911) 104-34-34</a></dd>
+            <dt>Бронь</dt><dd><a href="https://t.me/troncyberlounge" target="_blank" rel="noopener">Telegram @troncyberlounge</a> · приложение SMART GAMER</dd>
+          </dl>
+          <div class="btns">
+            <a class="btn btn-a" href="https://yandex.ru/maps/?mode=routes&rtext=~59.987128,30.341691" target="_blank" rel="noopener">Маршрут</a>
+            <a class="btn btn-g" href="https://vk.ru/troncyberlounge" target="_blank" rel="noopener">ВКонтакте</a>
+            <a class="btn btn-g" href="https://t.me/troncyberloungenews" target="_blank" rel="noopener">TRON NEWS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="huge" id="huge" aria-hidden="true">TRON<span>TRON</span></div>
+    <div class="row"><span>© 2026 TRON cyber lounge · Санкт-Петербург, Лесной проспект, 69</span><nav><a href="https://vk.ru/troncyberlounge" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/troncyberlounge" target="_blank" rel="noopener">Telegram</a><a href="tel:+79111043434">Позвонить</a></nav></div>
+  </div>
+</footer>
+
+<nav class="mbar"><a href="tel:+79111043434">Позвонить</a><a class="a" href="#prices">Цены</a></nav>
+
+<script>
+const A = (p, s = "XXXL") => `https://avatars.mds.yandex.net/get-altay/${p}/${s}`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("ru-RU");
+
+/* ============ ДАННЫЕ (прайс с Яндекс Карт) ============ */
+/* часы: 1,3,4,5,7,8; n — ночь 23:00–10:00 (11 ч); am — утро 10:00–15:00 (5 ч); cn — Cyber Night с перекусом и напитком */
+const ZONES = {
+  comfort:{name:"Comfort", lv:1, hz:"200 Гц", d:"Стартовый ранг: быстрые мониторы и всё для каток с друзьями", img:"15292747/2a00000195cd65090a0f43e2fad04aeaa81b",
+    wd:{1:150,3:360,4:460,5:560,7:660,8:760,n:600}, we:{1:200,3:410,4:510,5:610,7:710,8:810,n:700}, am:350,
+    list:[["Монитор","200 Гц"],["Видеокарта","RTX 5070"],["Час днём","от 150 ₽"],["Ночь 23–10","600 ₽"]]},
+  lounge:{name:"Lounge zone", lv:2, d:"Играешь за компом, кальян рядом — для тех, кто совмещает", img:"14922087/2a00000195cd651c8ab76c223cc2c9edf9d7",
+    wd:{1:170,3:400,4:500,5:600,7:700,8:800,n:700}, we:{1:220,3:450,4:550,5:650,7:750,8:850,n:800}, am:400,
+    list:[["Видеокарта","RTX 5070"],["Комбо с кальяном","1600–1800 ₽"],["Час днём","от 170 ₽"],["Ночь 23–10","700 ₽"]]},
+  vip:{name:"VIP", lv:3, d:"Ранг выше: спокойнее, просторнее, свой пакет Cyber Night", img:"15413153/2a00000195cd6522eb74c6aeea41af71b442",
+    wd:{1:200,3:450,4:550,5:650,7:750,8:850,n:800}, we:{1:250,3:500,4:600,5:700,7:800,8:900,n:900}, am:450, cn:850,
+    list:[["Видеокарта","RTX 5070"],["Cyber Night","850 ₽"],["Час днём","от 200 ₽"],["Ночь 23–10","800 ₽"]]},
+  premium:{name:"Premium", lv:4, hz:"280 Гц", d:"280 Гц, клавиатуры Dark Project и гарнитуры HyperX", img:"15405132/2a00000195cd6519064920c9aa67008e06a8",
+    wd:{1:240,3:540,4:650,5:750,7:900,8:900,n:900}, we:{1:290,3:590,4:700,5:800,7:900,8:950,n:1000}, am:500, cn:975,
+    list:[["Монитор","280 Гц"],["Периферия","Dark Project, HyperX"],["Час днём","от 240 ₽"],["Ночь 23–10","900 ₽"]]},
+  elite:{name:"Elite", lv:5, hz:"300 Гц", d:"Приватная зона и максимум клуба — 300 Гц", img:"14814101/2a00000195cd65105e54e7e933ecc84e91c1",
+    wd:{1:290,3:590,4:700,5:800,7:900,8:1000,n:1000}, we:null, am:550, cn:1111,
+    list:[["Монитор","300 Гц"],["Формат","Приватная зона"],["Час днём","от 290 ₽"],["Cyber Night","1111 ₽"]]},
+  cons:{name:"PS5 · Xbox", lv:0, d:"Кабинки с диванами и 4K-экранами 50″ и 65″ — до 6 человек", img:"15346589/2a00000195b3b1d83d78960314d6adf664f5",
+    wd:{1:[300,450,600],3:[750,1150,1500],6:[1200,2000,2700]}, we:{1:[450,600,750],3:[1150,1500,1900],6:[2000,2700,3500]},
+    list:[["Экраны","4K, 50″ и 65″"],["Компания","до 6 человек"],["Час на 1–2","от 300 ₽"],["6 часов","от 1200 ₽"]]}
+};
+const PROMOS = [
+  {v:"3=1", s:"часа · любая зона", t:"3 часа по цене одного", l:"Акция клуба", p:"Играй три часа в любой зоне по цене часа. Условия уточняй у администратора"},
+  {v:"1650", s:"₽ · 3 часа", t:"3 часа в дыму", l:"ПК + кальян", p:"Комбо-набор: три часа за компьютером и кальян"},
+  {v:"1800", s:"₽ · 5 часов", t:"Hard Chill in Lounge", l:"Будни", p:"Пять часов в Lounge zone, кальян и алкоголь"},
+  {v:"1600", s:"₽ · 3 часа", t:"GGS Smoke in Lounge", l:"Будни", p:"Три часа в Lounge zone, комбо-набор по будням"},
+  {v:"850", s:"₽ · 11 часов", t:"Cyber Night", l:"VIP · Premium · Elite", p:"Ночь в зоне плюс перекус и напиток. VIP 850 ₽, Premium 975 ₽, Elite 1111 ₽"},
+  {v:"350", s:"₽ · 5 часов", t:"Утренний пакет", l:"10:00–15:00", p:"Пять часов утром: Comfort 350 ₽, Lounge 400 ₽, VIP 450 ₽, Premium 500 ₽, Elite 550 ₽"},
+  {v:"1570", s:"₽", t:"Кальян + чай", l:"Лаунж", p:"Кальян и чайник чая — к компьютеру или на диван"}
+];
+const GAL = [
+  ["15292747/2a00000195cd65090a0f43e2fad04aeaa81b","Синий зал и корпуса на полках"],
+  ["14814101/2a00000195cd65105e54e7e933ecc84e91c1","Красная кабинка"],
+  ["21030379/2a000001a06d248c1cd2dede708074a50f43","Неоновая волна"],
+  ["13322921/2a00000195b3b056c6ea0fd8c5dd2ab6dbb1","Консольный бокс"],
+  ["14333651/2a00000195cd6510637f70f3d6e2b06670f5","Корпуса со стеклом"],
+  ["14295867/2a00000195cd6508c26d6166eb3d227cb4b5","Ряд мест"],
+  ["15502563/2a00000195b3b3350484230e5acbddfcdb43","Лаунж с кальяном"],
+  ["15265650/2a00000195b3b2a376120f3144703650fdfe","Сенсорное меню у места"],
+  ["14922087/2a00000195cd651c8ab76c223cc2c9edf9d7","Зал в фиолетовом"],
+  ["14007310/2a00000195cd6709cdd5e382f885cf84776b","Вход с вывеской TRON"]
+];
+const REVIEWS = [
+  ["Компы мощные, интернет не летает, админ адекватный. Цены норм, атмосфера топ. Хожу сюда постоянно, всем советую","mibuge","17 декабря"],
+  ["Всё классно, админка класс. Калик, как и хотелось, был крепкий. Всё супер","Никита","20 ноября"],
+  ["Всё понравилось, администрация топ","Павел","20 ноября"],
+  ["Очень круто. Хочется играть больше","Александр","17 декабря"]
+];
+/* ===================================================== */
+
+/* boot */
+const boot = $("#boot"), seen = sessionStorage.getItem("tron_boot") === "1" || location.search.includes("nointro");
+sessionStorage.setItem("tron_boot", "1");
+function bootDone(){ boot.classList.add("done"); document.body.classList.remove("boot-on"); }
+if(seen || reduce) bootDone();
+else {
+  document.body.classList.add("boot-on");
+  const t0 = performance.now(), dur = 1300;
+  (function step(t){ const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    $("#bootN").textContent = Math.round(e * 100) + "%"; $("#bootB").style.width = e * 100 + "%";
+    if(k < 1) requestAnimationFrame(step); else { $("#bootT").textContent = "Реальность загружена"; setTimeout(bootDone, 280); } })(t0);
+}
+
+/* header, clock */
+const hdr = $("#hdr");
+addEventListener("scroll", () => hdr.classList.toggle("solid", scrollY > 40), {passive:true});
+const clk = () => $("#clock").textContent = new Intl.DateTimeFormat("ru-RU", {hour:"2-digit", minute:"2-digit", timeZone:"Europe/Moscow"}).format(new Date());
+clk(); setInterval(clk, 15000);
+
+/* ticker */
+const TK = ["RTX 5070", "2K · 300 Гц", "PS5 и Xbox", "Кальян к ПК", "Открыто 24/7", "м. Лесная · 360 м", "5,0 на Яндексе", "Хорошее место 2026"];
+const tkh = TK.map(t => `<span>${t}<i></i></span>`).join("");
+$("#ticker").innerHTML = tkh + tkh;
+
+/* ===== режим CYBER / LOUNGE ===== */
+const HERO = {cyber:"15292747/2a00000195cd65090a0f43e2fad04aeaa81b", lounge:"15502563/2a00000195b3b3350484230e5acbddfcdb43"};
+const heroPh = $("#heroPh");
+Object.values(HERO).forEach(p => { const i = new Image(); i.src = A(p); });
+let MODE = "cyber";
+function setMode(m, first){
+  if(m === MODE && !first) return; MODE = m;
+  document.documentElement.classList.toggle("lounge", m === "lounge");
+  document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  heroPh.style.backgroundImage = `url("${A(HERO[m])}")`;
+  const key = m === "lounge" ? "l" : "c";
+  document.querySelectorAll("#h1 .ln span").forEach((s, i) => {
+    if(first || reduce){ s.textContent = s.dataset[key]; return; }
+    s.getAnimations().forEach(a => a.cancel());
+    const out = s.animate([{transform:"translateY(0)"}, {transform:"translateY(-110%)"}], {duration:260, delay:i * 70, easing:"cubic-bezier(.5,0,.75,0)", fill:"forwards"});
+    out.finished.then(() => { s.textContent = s.dataset[key]; out.cancel(); s.animate([{transform:"translateY(110%)"}, {transform:"translateY(0)"}], {duration:520, easing:"cubic-bezier(.2,.7,.15,1)"}); }).catch(() => {});
+  });
+  const lead = $("#lead");
+  if(first) lead.textContent = lead.dataset[key];
+  else { lead.classList.add("out"); setTimeout(() => { lead.textContent = lead.dataset[key]; lead.classList.remove("out"); }, 320); }
+  dispatchEvent(new CustomEvent("tron:mode", {detail:m}));
+  try { localStorage.setItem("tron_mode", m); } catch(e){}
+}
+$("#mode").addEventListener("click", e => { const b = e.target.closest("button"); if(b) setMode(b.dataset.m); });
+setMode((() => { try { return localStorage.getItem("tron_mode") || "cyber"; } catch(e){ return "cyber"; } })(), true);
+window.TRON = {get mode(){ return MODE; }};
+
+/* ===== дым (WebGL) ===== */
+(function smoke(){
+  const cv = $("#smoke"), gl = cv.getContext("webgl", {premultipliedAlpha:false, antialias:false});
+  if(!gl) return;
+  const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;
+    vec2 mm=m*vec2(r.x/r.y,1.)*2.2;float d=length(p-mm);p+=normalize(p-mm+.0001)*.35*exp(-d*1.6);
+    vec2 q=vec2(fb(p+vec2(0.,t*.05)),fb(p+vec2(5.2,1.3)-t*.04));
+    float f=fb(p+2.2*q+vec2(t*.03,-t*.07));
+    float s=smoothstep(.35,.95,f)*(.35+.65*smoothstep(0.,.9,uv.x))*smoothstep(0.,.35,uv.y);
+    s+=.5*exp(-d*2.2)*smoothstep(.3,.9,f);
+    gl_FragColor=vec4(c*s*.9,1.);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = k => gl.getUniformLocation(pr, k), uR = U("r"), uT = U("t"), uM = U("m"), uC = U("c");
+  const COL = {cyber:[.24,.45,1], lounge:[1,.55,.18]}; let col = [...COL[MODE]];
+  const hero = $("#hero"); let vis = true, mx = .7, my = .5, tx = .7, ty = .5;
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(hero);
+  hero.addEventListener("pointermove", e => { const b = hero.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width; ty = 1 - (e.clientY - b.top) / b.height; }, {passive:true});
+  function size(){ const s = innerWidth < 700 ? .4 : .5; cv.width = hero.clientWidth * s; cv.height = hero.clientHeight * s; gl.viewport(0, 0, cv.width, cv.height); }
+  size(); addEventListener("resize", size);
+  const t0 = performance.now();
+  (function f(){
+    requestAnimationFrame(f); if(!vis || document.hidden) return;
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    const tgt = COL[MODE]; for(let i = 0; i < 3; i++) col[i] += (tgt[i] - col[i]) * .05;
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, reduce ? 0 : (performance.now() - t0) / 1000); gl.uniform2f(uM, mx, my); gl.uniform3f(uC, ...col);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  })();
+})();
+
+/* корона следит за курсором */
+const crown = $("#bigCrown");
+if(!reduce && matchMedia("(hover:hover)").matches){
+  $("#hero").addEventListener("pointermove", e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; crown.style.transform = `perspective(800px) rotateY(${x * 22}deg) rotateX(${-y * 16}deg) translateZ(0)`; });
+}
+
+/* ===== ранги (зоны) ===== */
+const ranks = $("#ranks");
+ranks.innerHTML = Object.entries(ZONES).map(([k, z]) => {
+  const from = z.lv ? z.wd[1] : z.wd[1][0];
+  const bars = z.lv ? [1,2,3,4,5].map(i => `<i class="${i <= z.lv ? "f" : ""}"></i>`).join("") : `<i class="f"></i><i class="f"></i><i></i><i></i><i></i>`;
+  return `<button class="rk" data-z="${k}"><span class="lv">${z.lv ? "LVL " + z.lv : "CONSOLE"}</span><span class="bars">${bars}</span><h3>${z.name}</h3><p>${z.d}</p><span class="pr">${from}<small>₽ / час</small></span></button>`;
+}).join("");
+function showRank(k){
+  const z = ZONES[k];
+  ranks.querySelectorAll(".rk").forEach(b => b.classList.toggle("on", b.dataset.z === k));
+  const img = $("#rkImg"); img.style.opacity = 0;
+  setTimeout(() => { img.src = A(z.img); img.onload = () => img.style.opacity = 1; }, 180);
+  $("#rkLv").textContent = (z.lv ? "Ранг " + z.lv + " из 5" : "Консоли") + " · фото клуба";
+  $("#rkT").textContent = z.name;
+  $("#rkL").innerHTML = z.list.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join("");
+  $("#rkGo").dataset.z = k;
+}
+ranks.addEventListener("click", e => { const b = e.target.closest(".rk"); if(b) showRank(b.dataset.z); });
+ranks.addEventListener("pointerover", e => { const b = e.target.closest(".rk"); if(b && matchMedia("(hover:hover)").matches && !b.classList.contains("on")) showRank(b.dataset.z); });
+showRank("premium");
+$("#rkGo").addEventListener("click", () => { C.zone = $("#rkGo").dataset.z; renderCalc(); });
+
+/* ===== калькулятор ===== */
+const C = {zone:"comfort", day:"wd", pkg:"3", ppl:0};
+const PKG_PC = [["1","1 час"],["3","3 часа"],["4","4 часа"],["5","5 часов"],["7","7 часов"],["8","8 часов"],["n","Ночь 23–10"],["am","Утро 10–15"],["cn","Cyber Night"]];
+const PKG_CONS = [["1","1 час"],["3","3 часа"],["6","6 часов"]];
+const HRS = {n:11, am:5, cn:11};
+$("#cZone").innerHTML = Object.entries(ZONES).map(([k, z]) => `<button class="chip" data-v="${k}">${z.name}</button>`).join("");
+function renderCalc(){
+  const z = ZONES[C.zone], cons = C.zone === "cons";
+  const pk = cons ? PKG_CONS : PKG_PC;
+  if(!pk.some(p => p[0] === C.pkg)) C.pkg = cons ? "3" : "3";
+  if(!cons && C.pkg === "cn" && !z.cn) C.pkg = "n";
+  if(!cons && !z.we && C.day === "we") C.day = "wd";
+  $("#cPkg").innerHTML = pk.map(([v, t]) => `<button class="chip${v === C.pkg ? " on" : ""}" data-v="${v}"${(!cons && v === "cn" && !z.cn) ? " disabled" : ""}>${t}</button>`).join("");
+  document.querySelectorAll("#cZone .chip").forEach(b => b.classList.toggle("on", b.dataset.v === C.zone));
+  document.querySelectorAll("#cDay .chip").forEach(b => { b.classList.toggle("on", b.dataset.v === C.day); b.disabled = !cons && !z.we && b.dataset.v === "we"; });
+  document.querySelectorAll("#cPpl .chip").forEach(b => b.classList.toggle("on", +b.dataset.v === C.ppl));
+  $("#cPplW").hidden = !cons;
+  const special = C.pkg === "am" || C.pkg === "cn";
+  $("#cDay").style.opacity = special ? .35 : 1;
+  const tab = z[C.day] || z.wd;
+  let price, hrs = HRS[C.pkg] || +C.pkg, what;
+  if(cons){ price = tab[C.pkg][C.ppl]; what = `PS5 / Xbox · ${["1–2","3–4","5–6"][C.ppl]} человека · ${C.day === "wd" ? "будни" : "выходные"}`; }
+  else if(C.pkg === "am"){ price = z.am; what = `${z.name} · утренний пакет 10:00–15:00`; }
+  else if(C.pkg === "cn"){ price = z.cn; what = `${z.name} · Cyber Night: ночь, перекус и напиток`; }
+  else { price = tab[C.pkg]; what = `${z.name} · ${C.pkg === "n" ? "ночь 23:00–10:00" : hrs + " ч"} · ${C.day === "wd" ? "будни" : "выходные"}`; }
+  const hourly = cons ? tab[1][C.ppl] : tab[1], save = hourly * hrs - price;
+  tweenNum($("#oP"), price);
+  $("#oPer").innerHTML = `${Math.round(price / hrs)} ₽ за час` + (save > 0 && hrs > 1 ? ` · выгода <b>${fmt(save)} ₽</b> против почасовой` : "");
+  $("#oW").textContent = what + (!cons && !z.we ? " · в прайсе Elite только будни" : "");
+  C.text = `Здравствуйте! Хочу забронировать: ${what}, ${fmt(price)} ₽.`;
+}
+function tweenNum(el, to){
+  const from = +(el.dataset.v || 0); el.dataset.v = to;
+  if(reduce){ el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  (function s(t){ const k = Math.min(1, (t - t0) / 450), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v); if(k < 1) requestAnimationFrame(s); })(t0);
+}
+$("#cZone").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ C.zone = b.dataset.v; renderCalc(); } });
+$("#cDay").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ C.day = b.dataset.v; renderCalc(); } });
+$("#cPkg").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ C.pkg = b.dataset.v; renderCalc(); } });
+$("#cPpl").addEventListener("click", e => { const b = e.target.closest(".chip"); if(b){ C.ppl = +b.dataset.v; renderCalc(); } });
+$("#oCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(C.text); } catch(e){} const ok = $("#oOk"); ok.classList.add("on"); setTimeout(() => ok.classList.remove("on"), 1600); });
+renderCalc();
+window.HV = {state:C, renderBook:renderCalc};
+
+/* акции, галерея, отзывы */
+$("#promos").innerHTML = PROMOS.map(p => `<a class="pm rv" href="#contacts"><div class="v">${p.v}<small>${p.s}</small></div><h3><span class="lbl">${p.l}</span>${p.t}</h3><p>${p.p}</p><span class="go"><svg width="20" height="20"><use href="#arr"/></svg></span></a>`).join("");
+$("#gal").innerHTML = GAL.map(([p, c]) => `<figure><img src="${A(p)}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("");
+const rv = REVIEWS.map(([t, n, d]) => `<blockquote><p>«${t}»</p><footer><b>${n}</b><span>${d} · Яндекс</span></footer></blockquote>`).join("");
+$("#rvw").innerHTML = rv + rv + rv + rv;
+
+/* перетаскивание галереи мышью */
+(() => { const g = $("#gal"); let d = null; g.addEventListener("pointerdown", e => { if(e.pointerType === "mouse"){ d = [e.clientX, g.scrollLeft]; g.style.scrollSnapType = "none"; } });
+  addEventListener("pointermove", e => { if(d) g.scrollLeft = d[1] - (e.clientX - d[0]); });
+  addEventListener("pointerup", () => { if(d){ d = null; g.style.scrollSnapType = ""; } }); })();
+
+/* появление */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* карта — по требованию */
+const mio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.src = e.target.dataset.src; mio.unobserve(e.target); } }), {rootMargin:"600px"});
+document.querySelectorAll("iframe[data-src]").forEach(f => mio.observe(f));
+
+/* подсветка TRON в подвале */
+const huge = $("#huge");
+huge.addEventListener("pointermove", e => { const b = huge.getBoundingClientRect(); huge.style.setProperty("--fx", e.clientX - b.left + "px"); huge.style.setProperty("--fy", e.clientY - b.top + "px"); });
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
+import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
+import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
+import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
+const CY = 0x4d84ff, CY2 = 0xa9c2ff, GOLD = 0xffa040;
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const ease = k => 1 - Math.pow(1 - k, 4);
+const easeBack = k => { const c = 1.5; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const glOK = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch(e) { return false; } })();
+
+function renderer(canvas, exposure){
+  const r = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
+  r.setPixelRatio(DPR); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = exposure;
+  return r;
+}
+function composer(r, scene, cam, str, rad, thr){
+  const c = new EffectComposer(r); c.addPass(new RenderPass(scene, cam));
+  c.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), str, rad, thr); c.addPass(c.bloom); c.addPass(new OutputPass());
+  return c;
+}
+function envMap(r){ const pm = new THREE.PMREMGenerator(r); const t = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); return t; }
+
+/* корона TRON: точки + клинья (координаты 100×76, y вниз) */
+const CR_DOTS = [[50,10.5,3.4],[27,22.5,3.1],[73,22.5,3.1],[14.5,36,3.1],[85.5,36,3.1]];
+const CR_POLY = [[[50,16],[72,64],[66,64],[50,42],[34,64],[28,64]],[[50,50],[69,69],[31,69]],[[28.6,27],[39,38.5],[28.6,60]],[[71.4,27],[61,38.5],[71.4,60]],[[16.5,40.5],[26.8,44.5],[26.8,62]],[[83.5,40.5],[73.2,44.5],[73.2,62]]];
+function logo(size, depth, body, dots){
+  const g = new THREE.Group(), k = size / 100, set = {depth, bevelEnabled:false, curveSegments:18};
+  CR_POLY.forEach(pts => { const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2((x - 50) * k, (38 - y) * k))); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, set), body)); });
+  CR_DOTS.forEach(([x, y, r]) => { const s = new THREE.Shape(); s.absarc((x - 50) * k, (38 - y) * k, r * k, 0, Math.PI * 2); g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, set), dots)); });
+  return g;
+}
+function drawLogo(x, cx, cy, size, col){
+  const k = size / 100; x.fillStyle = col;
+  CR_POLY.forEach(pts => { x.beginPath(); pts.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](cx + (a - 50) * k, cy + (b - 38) * k)); x.closePath(); x.fill(); });
+  CR_DOTS.forEach(([a, b, r]) => { x.beginPath(); x.arc(cx + (a - 50) * k, cy + (b - 38) * k, r * k, 0, 7); x.fill(); });
+}
+
+/* =========================== 3D-ТУР =========================== */
+const std = (c, r = .5, m = 0) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m});
+const emis = (i, c = CY) => new THREE.MeshStandardMaterial({color:CY2, emissive:c, emissiveIntensity:i});
+const MAT = {
+  wall:std(0x0b1226,.92), floor:std(0x070c1a,.28,.4), base:std(0x04070f,.4,.5), desk:std(0x0c1222,.35,.45),
+  metal:std(0x323a4a,.3,.85), black:std(0x08090a,.45,.3), plastic:std(0x151a26,.55,.1), pad:std(0x070909,.95),
+  fabric:std(0x131826,.85), sofa:std(0x13285a,.9), sofa2:std(0x1a3270,.88), rug:std(0x0c1838,1), white:std(0xe9eeee,.3,.05),
+  mobo:std(0x0e1a3a,.5,.4), gpu:std(0x1b1f28,.35,.7), panel:std(0x0e1b3c,.95), panel2:std(0x091330,.95), ac:std(0x384050,.4,.1),
+  pot:std(0x1e2230,.4,.4), plant:new THREE.MeshStandardMaterial({color:0x1f6a45, roughness:.7, flatShading:true}),
+  neon:emis(2.2), neonS:emis(.7), keys:new THREE.MeshStandardMaterial({color:0x0a1530, emissive:CY, emissiveIntensity:.6}),
+  glass:new THREE.MeshStandardMaterial({color:0xc8d6ff, roughness:.05, metalness:.2, transparent:true, opacity:.14, depthWrite:false}),
+  ps:new THREE.MeshStandardMaterial({color:0x9fc4ff, emissive:0x4d8dff, emissiveIntensity:1.6})
+};
+const DT = .77; // высота столешницы
+function B(w, h, d, m, x, y, z, p, sh = true){ const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); if(sh){ o.castShadow = o.receiveShadow = true; } if(p) p.add(o); return o; }
+function CYL(rt, rb, h, m, x, y, z, p, seg = 24){ const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; if(p) p.add(o); return o; }
+function G(p, x = 0, y = 0, z = 0, ry = 0){ const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; if(p) p.add(g); return g; }
+
+function canvasTex(w, h, draw){ const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const TEX = {
+  game:() => canvasTex(512, 288, (x, w, h) => {
+    let g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#1f3c7a"); g.addColorStop(.52, "#d0ab82"); g.addColorStop(.53, "#7d5c40"); g.addColorStop(1, "#2e2118");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#3a2e24"; [[0,70,60],[50,40,95],[95,60,55],[330,55,80],[380,70,110],[445,70,70]].forEach(([bx, bw, bh]) => x.fillRect(bx, h*.53 - bh, bw, bh));
+    x.fillStyle = "#a3805c"; x.beginPath(); x.moveTo(w*.28, h); x.lineTo(w*.46, h*.53); x.lineTo(w*.54, h*.53); x.lineTo(w*.72, h); x.fill();
+    x.strokeStyle = "#9db6ff"; x.lineWidth = 2; const c = [w/2, h/2]; [[-14,0,-5,0],[5,0,14,0],[0,-14,0,-5],[0,5,0,14]].forEach(([a,b,d,e]) => { x.beginPath(); x.moveTo(c[0]+a, c[1]+b); x.lineTo(c[0]+d, c[1]+e); x.stroke(); });
+    x.fillStyle = "rgba(0,0,0,.5)"; x.fillRect(12, h-36, 120, 24); x.fillRect(w-132, h-36, 120, 24);
+    x.fillStyle = "#fff"; x.font = "bold 15px monospace"; x.fillText("✚ 100   ◈ 100", 20, h-19); x.fillText("30 / 90", w-112, h-19);
+    x.fillStyle = "#9db6ff"; x.font = "bold 14px monospace"; x.fillText("395 FPS", w-82, 22);
+    x.fillStyle = "rgba(0,0,0,.45)"; x.fillRect(w/2-60, 8, 120, 26); x.fillStyle = "#fff"; x.font = "bold 15px monospace"; x.fillText("12  1:24  9", w/2-48, 26);
+  }),
+  wall:() => canvasTex(512, 288, (x, w, h) => {
+    const g = x.createRadialGradient(w*.5, h*.45, 10, w*.5, h*.5, w*.7); g.addColorStop(0, "#13307f"); g.addColorStop(1, "#030817");
+    x.fillStyle = g; x.fillRect(0, 0, w, h); x.shadowColor = "#3a6bff"; x.shadowBlur = 18;
+    drawLogo(x, w/2, h*.42, 150, "#eef3ff", "#3a6bff"); x.shadowBlur = 0;
+    x.fillStyle = "#9db6ff"; x.font = "800 20px Unbounded, sans-serif"; x.textAlign = "center"; x.fillText("F O R   F A M E", w/2, h*.88);
+  }),
+  obs:() => canvasTex(512, 288, (x, w, h) => {
+    x.fillStyle = "#0d1416"; x.fillRect(0, 0, w, h);
+    const g = x.createLinearGradient(0, 0, 0, 170); g.addColorStop(0, "#1f3c7a"); g.addColorStop(1, "#7d5c40"); x.fillStyle = g; x.fillRect(12, 12, 330, 186);
+    x.fillStyle = "#111b1d"; x.fillRect(262, 130, 70, 56); x.strokeStyle = "#3a6bff"; x.lineWidth = 2; x.strokeRect(262, 130, 70, 56);
+    x.fillStyle = "#e33b4a"; x.beginPath(); x.arc(26, 30, 6, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "bold 14px monospace"; x.fillText("LIVE  02:14:37", 38, 35);
+    for(let i = 0; i < 11; i++){ x.fillStyle = i % 3 ? "#2a3a3c" : "#3a6bff"; x.fillRect(356, 16 + i * 24, 40 + (i * 37 % 100), 10); x.fillStyle = "#1f2b2d"; x.fillRect(356, 28 + i * 24, 30 + (i * 53 % 90), 6); }
+    x.fillStyle = "#162123"; x.fillRect(12, 210, 330, 66); [0,1,2,3].forEach(i => { x.fillStyle = i ? "#22393b" : "#3a6bff"; x.fillRect(22 + i * 80, 222, 66, 42); });
+  }),
+  pitch:() => canvasTex(512, 288, (x, w, h) => {
+    for(let i = 0; i < 10; i++){ x.fillStyle = i % 2 ? "#2f8a45" : "#358f4b"; x.fillRect(i * w / 10, 0, w / 10 + 1, h); }
+    x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 3; x.strokeRect(20, 30, w - 40, h - 50); x.beginPath(); x.moveTo(w/2, 30); x.lineTo(w/2, h - 20); x.stroke();
+    x.beginPath(); x.arc(w/2, h/2 + 5, 36, 0, 7); x.stroke(); x.strokeRect(20, h/2 - 50, 60, 110); x.strokeRect(w - 80, h/2 - 50, 60, 110);
+    [[150,120,"#3a6bff"],[200,180,"#3a6bff"],[300,140,"#f2f2f2"],[340,90,"#f2f2f2"],[260,210,"#3a6bff"]].forEach(([a, b, c]) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, 6, 0, 7); x.fill(); });
+    x.fillStyle = "rgba(0,0,0,.6)"; x.fillRect(16, 4, 170, 22); x.fillStyle = "#fff"; x.font = "bold 14px monospace"; x.fillText("HVN 2 : 1 SPB  67'", 24, 20);
+  }),
+  onair:() => canvasTex(512, 160, (x, w, h) => {
+    x.shadowColor = "#ff2d3d"; x.shadowBlur = 22; x.strokeStyle = "#ff6b76"; x.lineWidth = 7; x.strokeRect(16, 16, w - 32, h - 32);
+    x.fillStyle = "#ff8a92"; x.font = "800 70px Unbounded, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ON AIR", w/2, h/2 + 4);
+  }),
+  glow:() => canvasTex(256, 256, (x, w, h) => { const g = x.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2); g.addColorStop(0, "rgba(58,107,255,.9)"); g.addColorStop(.45, "rgba(58,107,255,.25)"); g.addColorStop(1, "rgba(58,107,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); })
+};
+const screenMat = (tex, i = .9) => { const m = new THREE.MeshStandardMaterial({map:tex, emissive:0xffffff, emissiveMap:tex, emissiveIntensity:i, roughness:.25}); m.userData.own = true; return m; };
+
+function monitor(p, w, h, mat, x, z, ry = 0, stand = .3){
+  const g = G(p, x, DT + stand + h / 2, z, ry);
+  B(w + .024, h + .024, .03, MAT.black, 0, 0, -.017, g);
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); s.position.z = .0008; g.add(s);
+  const bot = -(h / 2 + stand), top = -h / 2 + .06;
+  B(.05, top - bot, .03, MAT.metal, 0, (top + bot) / 2, -.055, g);
+  B(.26, .012, .18, MAT.metal, 0, bot + .006, -.03, g);
+  return g;
+}
+function pcTower(p, x, y, z, ry = 0){
+  const g = G(p, x, y, z, ry), W = .22, H = .47, D = .44;
+  B(W, .014, D, MAT.black, 0, .007, 0, g); B(W, .014, D, MAT.black, 0, H - .007, 0, g);
+  B(.012, H, D, MAT.black, -W/2 + .006, H/2, 0, g); B(W, H, .012, MAT.black, 0, H/2, -D/2 + .006, g);
+  B(.006, H - .06, D - .06, MAT.mobo, -W/2 + .016, H/2, 0, g, false);
+  B(.15, .055, .3, MAT.gpu, -.02, .17, -.02, g); B(.004, .014, .26, MAT.neon, .057, .17, -.02, g, false);
+  for(let i = 0; i < 2; i++) B(.008, .05, .13, MAT.neonS, -.075 + i * .016, .36, -.06, g, false);
+  const cc = new THREE.Mesh(new THREE.TorusGeometry(.045, .007, 8, 32), MAT.neon); cc.rotation.y = Math.PI / 2; cc.position.set(-.07, .33, .07); g.add(cc);
+  for(let i = 0; i < 3; i++){
+    const f = new THREE.Mesh(new THREE.TorusGeometry(.058, .007, 8, 36), MAT.neon); f.position.set(0, .09 + i * .145, D/2 - .03); g.add(f);
+    CYL(.018, .018, .01, MAT.black, 0, .09 + i * .145, D/2 - .03, g, 12).rotation.x = Math.PI / 2;
+  }
+  const gl = new THREE.Mesh(new THREE.BoxGeometry(W * 1.004, H * 1.002, D * 1.004), MAT.glass); gl.position.y = H / 2; gl.renderOrder = 2; g.add(gl);
+  return g;
+}
+function keyboard(p, x, z){ const g = G(p, x, DT, z); B(.36, .024, .125, MAT.plastic, 0, .012, 0, g); B(.34, .004, .105, MAT.keys, 0, .026, 0, g, false); return g; }
+function mouse(p, x, z){ const g = G(p, x, DT, z); const geo = new THREE.CapsuleGeometry(.032, .055, 4, 14); geo.rotateX(Math.PI / 2); geo.scale(1, .55, 1); const m = new THREE.Mesh(geo, MAT.plastic); m.position.y = .018; m.castShadow = true; g.add(m); return g; }
+function headset(p, x, z){
+  const g = G(p, x, DT, z);
+  CYL(.06, .07, .012, MAT.metal, 0, .006, 0, g); CYL(.008, .008, .28, MAT.metal, 0, .14, 0, g, 10);
+  const hb = new THREE.Mesh(new THREE.TorusGeometry(.085, .013, 8, 28, Math.PI), MAT.plastic); hb.position.y = .2; hb.castShadow = true; g.add(hb);
+  [-1, 1].forEach(s => { CYL(.05, .05, .04, MAT.plastic, s * .088, .2, 0, g).rotation.z = Math.PI / 2; B(.004, .06, .06, MAT.neonS, s * .11, .2, 0, g, false); });
+  return g;
+}
+function chair(p, x, z, ry = 0){
+  const g = G(p, x, 0, z, ry);
+  for(let i = 0; i < 5; i++){ const a = G(g, 0, 0, 0, i * Math.PI * 2 / 5); B(.3, .03, .05, MAT.black, .15, .08, 0, a); CYL(.025, .025, .03, MAT.black, .29, .03, 0, a, 10).rotation.x = Math.PI / 2; }
+  CYL(.05, .05, .04, MAT.black, 0, .09, 0, g); CYL(.028, .028, .3, MAT.metal, 0, .24, 0, g, 12);
+  B(.54, .1, .52, MAT.fabric, 0, .45, 0, g);
+  const bk = G(g, 0, .5, .24); bk.rotation.x = .13;
+  B(.54, .86, .11, MAT.fabric, 0, .44, 0, bk); B(.32, .14, .12, MAT.fabric, 0, .93, 0, bk);
+  [-1, 1].forEach(s => { B(.016, .66, .016, MAT.neonS, s * .2, .42, .058, bk, false); B(.06, .03, .3, MAT.black, s * .3, .66, -.03, g); B(.035, .17, .035, MAT.black, s * .3, .56, .05, g); });
+  return g;
+}
+function plant(p, x, z){
+  const g = G(p, x, 0, z); CYL(.15, .11, .34, MAT.pot, 0, .17, 0, g);
+  [[0,.55,0,.2],[.1,.75,.05,.15],[-.09,.7,-.04,.14],[.02,.9,-.02,.11],[-.05,.48,.08,.13]].forEach(([a, b, c, r]) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), MAT.plant); m.position.set(a, b, c); m.rotation.set(a * 9, b * 7, c * 5); m.castShadow = true; g.add(m); });
+  return g;
+}
+function station(p, x, z, o = {}){
+  const g = G(p, x, 0, z, o.ry || 0), w = o.w || 1.3, P = {};
+  B(w, .04, .7, MAT.desk, 0, DT - .02, 0, g);
+  B(.04, DT - .04, .62, MAT.metal, -w/2 + .04, (DT - .04) / 2, -.02, g); B(.04, DT - .04, .62, MAT.metal, w/2 - .04, (DT - .04) / 2, -.02, g);
+  B(w - .1, .14, .02, MAT.metal, 0, DT - .13, -.3, g); B(w - .04, .008, .008, MAT.neon, 0, DT - .045, .352, g, false);
+  B(Math.min(.9, w - .2), .004, .38, MAT.pad, 0, DT + .002, .12, g);
+  P.mon = monitor(g, .6, .34, o.mat || screenMat(TEX.game()), o.monX ?? -.05, -.2, 0, .3);
+  if(o.mat2) P.mon2 = monitor(g, .5, .29, o.mat2, .5, -.1, -.5, .27);
+  P.pc = o.noPc ? null : o.pcFloor ? pcTower(g, w/2 + .22, 0, -.08) : pcTower(g, w/2 - .17, DT, -.1);
+  P.kb = keyboard(g, -.1, .14); P.mouse = mouse(g, .24, .15);
+  if(!o.noHs) P.hs = headset(g, -w/2 + .17, -.12);
+  P.chair = chair(g, 0, .8);
+  return {g, P};
+}
+function shell(p, w, d, h = 2.6){
+  const g = G(p), o = {g};
+  B(w + .26, .16, d + .26, MAT.base, 0, -.18, 0, g);
+  B(w, .1, d, MAT.floor, 0, -.05, 0, g);
+  B(w + .26, .012, .012, MAT.neonS, 0, -.1, d/2 + .13, g, false); B(.012, .012, d + .26, MAT.neonS, w/2 + .13, -.1, 0, g, false);
+  const bw = new THREE.Mesh(new THREE.PlaneGeometry(w, h), MAT.wall); bw.position.set(0, h/2, -d/2); bw.receiveShadow = true; g.add(bw);
+  const lw = new THREE.Mesh(new THREE.PlaneGeometry(d, h), MAT.wall); lw.rotation.y = Math.PI / 2; lw.position.set(-w/2, h/2, 0); lw.receiveShadow = true; g.add(lw);
+  B(w + .1, .06, .1, MAT.base, .05, h + .03, -d/2 - .05, g); B(.1, .06, d + .1, MAT.base, -w/2 - .05, h + .03, -.05, g);
+  o.led = B(w, .022, .022, MAT.neon, 0, h - .04, -d/2 + .02, g, false); B(.022, .022, d, MAT.neon, -w/2 + .02, h - .04, 0, g, false);
+  B(w, .012, .012, MAT.neonS, 0, .012, -d/2 + .01, g, false); B(.012, .012, d, MAT.neonS, -w/2 + .01, .012, 0, g, false);
+  const n = Math.floor((d - .6) / .6);
+  for(let r = 0; r < 2; r++) for(let i = 0; i < n; i++) B(.035, .52, .52, (r + i) % 2 ? MAT.panel : MAT.panel2, -w/2 + .02, 1.05 + r * .58, -d/2 + .55 + i * .6, g);
+  const lg = logo(.7, .03, MAT.white, MAT.neon); lg.position.set(0, 2.12, -d/2 + .03); g.add(lg); o.lg = lg;
+  o.ac = G(g, w/2 - .62, h - .42, -d/2 + .11); B(.82, .25, .2, MAT.ac, 0, 0, 0, o.ac); B(.7, .008, .006, MAT.neonS, 0, -.09, .101, o.ac, false);
+  return o;
+}
+
+
+Object.assign(MAT, {
+  wall:std(0x152022,.9), panel:std(0x1b2a2c,.95), panel2:std(0x172426,.95), floor:std(0x0a0c10,.3,.35),
+  sofa:std(0x2f4d4b,.9), sofa2:std(0x395b58,.88), rug:std(0x11161a,1), fabric:std(0x16171c,.85),
+  glassC:new THREE.MeshStandardMaterial({color:0x9fd0ff, roughness:.05, metalness:.1, transparent:true, opacity:.35}),
+  gold:std(0xc98a2e,.3,.9), clay:std(0x5a3420,.7), frame:std(0x3d5f5c,.5,.6),
+  coal:new THREE.MeshStandardMaterial({color:0xff7a2a, emissive:0xff5a10, emissiveIntensity:3}),
+  xbox:new THREE.MeshStandardMaterial({color:0x9fffa0, emissive:0x3cff6a, emissiveIntensity:1.2})
+});
+TEX.game = () => canvasTex(512, 288, (x, w, h) => {
+  x.fillStyle = "#07060a"; x.fillRect(0, 0, w, h);
+  for(let k = 0; k < 7; k++){
+    const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, "#ffcf6a"); g.addColorStop(.5, "#ff7a1a"); g.addColorStop(1, "#b0230f");
+    x.strokeStyle = g; x.lineWidth = 16 - k * 1.6; x.globalAlpha = .9 - k * .1; x.beginPath();
+    for(let i = 0; i <= w; i += 8){ const y = h * .58 + Math.sin(i / 70 + k * .7) * (36 + k * 6) - k * 14; i ? x.lineTo(i, y) : x.moveTo(i, y); }
+    x.stroke();
+  }
+  x.globalAlpha = 1; drawLogo(x, 56, 50, 64, "#ffffff");
+  x.fillStyle = "#fff"; x.font = "bold 22px Arial"; x.fillText("TRON", 98, 58);
+});
+TEX.menu = () => canvasTex(256, 160, (x, w, h) => {
+  x.fillStyle = "#0c1220"; x.fillRect(0, 0, w, h);
+  for(let r = 0; r < 3; r++) for(let c = 0; c < 4; c++){ x.fillStyle = (r + c) % 3 ? "#1c2a48" : "#4d84ff"; x.fillRect(14 + c * 60, 30 + r * 42, 50, 34); }
+  x.fillStyle = "#fff"; x.font = "bold 13px Arial"; x.fillText("TRON · меню", 14, 20);
+});
+function tint(m){ const c = new THREE.Color(m === "lounge" ? GOLD : CY); [MAT.neon, MAT.neonS, MAT.keys].forEach(n => n.emissive.copy(c)); }
+tint(window.TRON ? TRON.mode : "cyber");
+addEventListener("tron:mode", e => tint(e.detail));
+
+/* Комнаты TRON. H(объект, заголовок, строки, примечание) — точки с деталями */
+function shelfCase(p, x, y, z){
+  const g = G(p, x, y, z);
+  B(.26, .44, .42, MAT.black, 0, .22, 0, g);
+  const gl = new THREE.Mesh(new THREE.PlaneGeometry(.38, .4), MAT.glass); gl.rotation.y = Math.PI / 2; gl.position.set(.131, .22, 0); g.add(gl);
+  [.1, .23, .34].forEach(h => { const f = new THREE.Mesh(new THREE.TorusGeometry(.045, .008, 8, 24), MAT.neon); f.position.set(.12, h, .12); f.rotation.y = Math.PI / 2; g.add(f); });
+  B(.02, .02, .3, MAT.neonS, .12, .06, -.04, g, false);
+  return g;
+}
+function hookah(p, x, y, z){
+  const g = G(p, x, y, z);
+  const vase = new THREE.Mesh(new THREE.SphereGeometry(.11, 24, 16), MAT.glassC); vase.position.y = .11; vase.scale.y = 1.05; g.add(vase);
+  CYL(.018, .022, .42, MAT.gold, 0, .42, 0, g, 16);
+  CYL(.07, .05, .025, MAT.gold, 0, .52, 0, g, 24);
+  CYL(.045, .03, .07, MAT.clay, 0, .66, 0, g, 20);
+  const coal = CYL(.04, .04, .018, MAT.coal, 0, .705, 0, g, 18); coal.castShadow = false;
+  const hose = new THREE.Mesh(new THREE.TorusGeometry(.18, .012, 8, 40, Math.PI * 1.2), MAT.black); hose.position.set(.17, .36, 0); hose.rotation.set(0, 0, -.4); g.add(hose);
+  CYL(.012, .012, .12, MAT.gold, .3, .22, 0, g, 10);
+  return g;
+}
+function sofa(p, x, z, w = 2.1, ry = 0, m = MAT.sofa){
+  const s = G(p, x, 0, z, ry);
+  B(w, .42, .9, m, 0, .21, 0, s); B(w, .52, .2, m, 0, .62, .36, s);
+  [-1, 1].forEach(k => B(.2, .6, .9, m, k * w / 2, .3, 0, s));
+  B(w - .24, .12, .66, MAT.sofa2, 0, .48, -.06, s);
+  return s;
+}
+const ROOMS3D = {
+  hall:{name:"Зал ПК", title:"Компьютерный зал", where:"Лесной, 69 · зал", book:{zone:"comfort"}, cam:[5.2,3.6,6], tgt:[0,1,-.4],
+    build(g, H){
+      const w = 6.4, d = 3.8, sh = shell(g, w, d), tex = TEX.game(), st = [];
+      for(let i = 0; i < 4; i++) st.push(station(g, -2.25 + i * 1.5, -d/2 + .55, {w:1.35, mat:screenMat(tex), noPc:true}));
+      const shelf = G(g, 0, 0, 0); const cases = [];
+      for(let i = 0; i < 4; i++){ B(1.3, .035, .5, MAT.desk, -2.25 + i * 1.5, 1.86, -d/2 + .27, shelf); cases.push(shelfCase(shelf, -2.25 + i * 1.5 + .3, 1.88, -d/2 + .27)); }
+      const tab = G(g, 2.6, 1.05, -d/2 + .9); B(.02, .02, .3, MAT.metal, 0, 0, -.12, tab); B(.22, .15, .015, MAT.black, 0, .02, .04, tab); const ts = new THREE.Mesh(new THREE.PlaneGeometry(.2, .13), screenMat(TEX.menu())); ts.position.set(0, .02, .049); tab.add(ts);
+      H(cases[1], "Игровой ПК", ["RTX 5070", "AMD Ryzen 7"], "Открытые корпуса стоят на полках над местами");
+      H(st[2].P.mon, "Монитор", ["2K, до 300 Гц", "На кронштейне — стол свободен"]);
+      H(st[1].P.kb, "Периферия", ["Razer, Red Square", "Dark Project, Logitech"]);
+      H(st[0].P.chair, "Кресло", ["Игровое кресло у каждого места"]);
+      H(tab, "Меню у места", ["Сенсорный планшет", "Заказ кальяна, еды и вызов админа"]);
+      H(sh.led, "Свет", ["Синий неон зала", "Переключи LOUNGE — станет тёплым"]);
+    }},
+  cons:{name:"Консоли", title:"Консольная кабинка", where:"Лесной, 69 · PS5 и Xbox", book:{zone:"cons"}, cam:[4.1,2.9,4.7], tgt:[0,.8,-.4],
+    build(g, H){
+      const d = 4.2, sh = shell(g, 4.4, d);
+      const amb = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.8), new THREE.MeshBasicMaterial({map:TEX.glow(), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, color:new THREE.Color(1.5, 1.5, 1.5)}));
+      amb.material.userData.own = true; amb.position.set(0, 1.25, -d/2 + .015); g.add(amb);
+      const tv = G(g, 0, 1.25, -d/2 + .1); B(1.72, .98, .05, MAT.black, 0, 0, 0, tv); const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.68, .94), screenMat(TEX.pitch(), .95)); scr.position.z = .027; tv.add(scr);
+      const stand = G(g, 0, 0, -d/2 + .27); B(2, .42, .42, MAT.desk, 0, .21, 0, stand); B(1.96, .008, .008, MAT.neon, 0, .02, .212, stand, false);
+      const ps = G(g, .8, .42, -d/2 + .27); B(.07, .39, .27, MAT.black, 0, .195, 0, ps); [-1, 1].forEach(s => B(.014, .41, .31, MAT.white, s * .042, .205, 0, ps)); B(.004, .3, .004, MAT.ps, 0, .21, .157, ps, false);
+      const xb = G(g, -.8, .42, -d/2 + .27); B(.15, .3, .15, MAT.black, 0, .15, 0, xb); CYL(.05, .05, .006, MAT.xbox, 0, .303, 0, xb, 24);
+      const sf = sofa(g, 0, .95, 2.3);
+      const frame = G(g, 0, 0, 0); [-1, 1].forEach(s => { B(.05, 2.3, .05, MAT.frame, s * 1.45, 1.15, 1.45, frame); B(.05, .05, 3.1, MAT.frame, s * 1.45, 2.3, -.1, frame); const x = new THREE.Mesh(new THREE.BoxGeometry(.03, 2.9, .03), MAT.frame); x.position.set(s * 1.45, 1.15, .1); x.rotation.x = .78; frame.add(x); });
+      const table = G(g, 0, 0, -.2); B(1, .04, .5, MAT.desk, 0, .4, 0, table); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a, b]) => B(.03, .38, .03, MAT.metal, a * .46, .19, b * .21, table));
+      const pads = G(g, 0, .42, -.2); [-1, 1].forEach(s => { const c = G(pads, s * .18, 0, 0, s * .3); B(.15, .04, .075, s < 0 ? MAT.white : MAT.black, 0, .02, 0, c); B(.05, .003, .006, MAT.ps, 0, .043, -.03, c, false); });
+      B(2.8, .01, 2.2, MAT.rug, 0, .005, .4, g);
+      H(ps, "PlayStation 5", ["Консоли в каждой кабинке"]);
+      H(xb, "Xbox", ["Можно выбрать платформу"]);
+      H(tv, "Экран", ["4K-телевизоры 50″ и 65″"]);
+      H(sf, "Диван", ["Кабинка до 6 человек", "1 час на 1–2 — от 300 ₽"]);
+      H(pads, "Геймпады", ["Играйте вдвоём и больше"]);
+    }},
+  lounge:{name:"Лаунж", title:"Лаунж-зона", where:"Лесной, 69 · кальян-бар", book:{zone:"lounge"}, cam:[4.3,3,4.9], tgt:[0,.7,-.3],
+    build(g, H){
+      const d = 4, sh = shell(g, 4.6, d);
+      const s1 = sofa(g, -.2, -d/2 + .6, 2.6, Math.PI, MAT.sofa);
+      const s2 = sofa(g, -1.75, .25, 1.7, -Math.PI / 2, MAT.sofa);
+      const table = G(g, -.2, 0, -.3); CYL(.5, .5, .05, MAT.desk, 0, .42, 0, table, 40); CYL(.06, .12, .4, MAT.metal, 0, .2, 0, table, 16);
+      const hk = hookah(g, -.15, .45, -.3);
+      const tea = G(g, -.55, .45, -.15); const pot = new THREE.Mesh(new THREE.SphereGeometry(.07, 18, 12), MAT.white); pot.position.y = .06; pot.scale.y = .8; tea.add(pot); CYL(.03, .03, .03, MAT.white, .12, .02, .05, tea, 12); CYL(.03, .03, .03, MAT.white, .1, .02, -.08, tea, 12);
+      const food = G(g, .25, .45, -.05); CYL(.13, .1, .02, MAT.white, 0, .01, 0, food, 24); B(.14, .05, .07, MAT.clay, 0, .045, 0, food);
+      const tv = G(g, 1.2, 1.4, -d/2 + .06); B(1.2, .7, .04, MAT.black, 0, 0, 0, tv); const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.16, .66), screenMat(TEX.pitch(), .9)); scr.position.z = .022; tv.add(scr);
+      const lamp = G(g, 1.75, 0, .9); CYL(.02, .02, 1.5, MAT.metal, 0, .75, 0, lamp, 10); const sh2 = new THREE.Mesh(new THREE.SphereGeometry(.14, 20, 12), MAT.neonS); sh2.position.y = 1.55; lamp.add(sh2);
+      B(3.2, .01, 2.4, MAT.rug, -.3, .005, -.1, g); plant(g, 1.85, -1.6);
+      H(hk, "Кальян", ["Авторские миксы", "От классики до премиума"], "Приносят и к компьютеру");
+      H(food, "Кухня", ["Шаверма, бургеры, сэндвичи", "Крылья, картофель"]);
+      H(tea, "Бар", ["Холодное пиво, чай", "Кальян + чай — 1570 ₽"]);
+      H(tv, "Трансляции", ["Спорт на экранах"]);
+      H(s1, "Диваны", ["Комбо Hard Chill: 5 часов", "кальян и алкоголь — 1800 ₽"]);
+    }}
+};
+
+function initTour(){
+  const stage = document.getElementById("stage"), cv = document.getElementById("tourCv"), pinsEl = document.getElementById("pins"),
+        card = document.getElementById("vcard"), legend = document.getElementById("legend"), vload = document.getElementById("vload");
+  const r = renderer(cv, .95); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x07080c); scene.fog = new THREE.Fog(0x07080c, 14, 34);
+  scene.environment = envMap(r); scene.environmentIntensity = .18;
+  const cam = new THREE.PerspectiveCamera(36, 1, .05, 80);
+  const ctr = new OrbitControls(cam, cv);
+  Object.assign(ctr, {enableDamping:true, dampingFactor:.07, enablePan:false, enableZoom:false, rotateSpeed:.7, minPolarAngle:.35, maxPolarAngle:1.4, minAzimuthAngle:-.55, maxAzimuthAngle:1.8});
+  scene.add(new THREE.HemisphereLight(0xe0e8ff, 0x020606, .16));
+  const sp = new THREE.SpotLight(0xf6f9ff, 55, 18, .62, .75, 1.5); sp.position.set(2.2, 5.5, 3); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; sp.shadow.radius = 4; scene.add(sp, sp.target);
+  const c1 = new THREE.PointLight(CY, 7, 7, 1.8), c2 = new THREE.PointLight(CY, 3, 4, 1.8); scene.add(c1, c2);
+  const lc = m => { const c = new THREE.Color(m === "lounge" ? GOLD : CY); c1.color.copy(c); c2.color.copy(c); }; lc(window.TRON ? TRON.mode : "cyber"); addEventListener("tron:mode", e => lc(e.detail));
+  const comp = composer(r, scene, cam, .55, .35, .86);
+  const helper = new THREE.Box3Helper(new THREE.Box3(), CY2); helper.material.transparent = true; helper.material.depthTest = false; helper.renderOrder = 20; helper.visible = false; scene.add(helper);
+
+  let room = null, key = null, hots = [], act = -1, lock = -1, tw = null, last = 0, home = .7, builtAt = 0, legendW = 0, W = 1, H = 1;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), v = new THREE.Vector3(); let hoverDirty = false, dragging = false, down = null;
+
+  function size(){
+    W = stage.clientWidth; H = stage.clientHeight;
+    legendW = innerWidth > 900 ? legend.offsetWidth + 24 : 0;
+    r.setSize(W, H, false); comp.setSize(W, H);
+    cam.aspect = (W + legendW) / H;
+    if(legendW) cam.setViewOffset(W + legendW, H, legendW, 0, W, H); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(stage);
+
+  function dispose(o){ o.traverse(n => { if(n.geometry) n.geometry.dispose(); const ms = Array.isArray(n.material) ? n.material : n.material ? [n.material] : []; ms.forEach(m => { if(m.userData.own){ m.map && m.map.dispose(); m.dispose(); } }); }); }
+  function build(k){
+    if(key === k) return; key = k; const R = ROOMS3D[k];
+    if(room){ scene.remove(room); dispose(room); }
+    room = new THREE.Group(); hots = []; setAct(-1); lock = -1;
+    R.build(room, (obj, title, lines, note) => hots.push({obj, title, lines, note}));
+    room.updateMatrixWorld(true);
+    const bb = new THREE.Box3();
+    hots.forEach(h => { bb.setFromObject(h.obj); h.box = bb.clone(); h.anchor = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + .07, (bb.min.z + bb.max.z) / 2); });
+    room.children.forEach((c, i) => { c.userData.delay = i === 0 ? 0 : .28 + i * .09; c.userData.s = c.scale.clone(); c.scale.setScalar(.0001); });
+    scene.add(room); builtAt = performance.now() / 1000;
+    const bw = new THREE.Box3().setFromObject(room);
+    c1.position.set(bw.min.x + .5, 2.2, bw.min.z + .5); c2.position.set(0, .9, bw.min.z + 1.2);
+    sp.target.position.set(R.tgt[0], 0, R.tgt[2]);
+    pinsEl.classList.remove("on"); pinsEl.innerHTML = hots.map((h, i) => `<button class="pin" data-i="${i}" aria-label="${h.title}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+    legend.innerHTML = `<div class="lh"><span class="mono">${R.where}</span><b>${R.title}</b></div>
+      <ol>${hots.map((h, i) => `<li><button data-i="${i}"><i>${String(i + 1).padStart(2, "0")}</i><span>${h.title}<small>${h.lines[0]}</small></span></button></li>`).join("")}</ol>
+      <a class="btn btn-a" href="#prices" id="vbook">Посчитать цену<svg><use href="#arr"/></svg></a>`;
+    document.getElementById("vname").textContent = R.name; document.getElementById("vwhere").textContent = R.where;
+    document.querySelectorAll("#vtabs button").forEach(b => b.classList.toggle("on", b.dataset.r === k));
+    const tt = new THREE.Vector3(...R.tgt), to = camFor(R);
+    if(!tw && cam.position.lengthSq() < .01){ cam.position.copy(to).multiplyScalar(1.5); ctr.target.copy(tt); }
+    tw = {fp:cam.position.clone(), ft:ctr.target.clone(), tp:to, tt, t0:performance.now() / 1000, dur:RM ? .01 : 1.6};
+    home = Math.atan2(to.x - tt.x, to.z - tt.z);
+    if(innerWidth <= 900) size();
+  }
+
+  function camFor(R){ const tt = new THREE.Vector3(...R.tgt), off = new THREE.Vector3(...R.cam).sub(tt), a = W / H; return tt.add(off.multiplyScalar(a < 1 ? 1.75 : a < 1.4 ? 1.25 : 1)); }
+  function setAct(i){
+    act = i;
+    pinsEl.querySelectorAll(".pin").forEach((p, j) => p.classList.toggle("on", j === i));
+    legend.querySelectorAll("li button").forEach((b, j) => b.classList.toggle("on", j === i));
+    if(i < 0){ card.classList.remove("on"); helper.visible = false; return; }
+    const h = hots[i];
+    card.innerHTML = `<span class="mono">${String(i + 1).padStart(2, "0")} · ${ROOMS3D[key].name}</span><b>${h.title}</b><ul>${h.lines.map(l => `<li>${l}</li>`).join("")}</ul>${h.note ? `<em>${h.note}</em>` : ""}`;
+    card.classList.add("on"); helper.box.copy(h.box).expandByScalar(.035); helper.visible = true;
+  }
+  stage.addEventListener("pointerover", e => { const p = e.target.closest(".pin"); if(p && lock < 0) setAct(+p.dataset.i); });
+  stage.addEventListener("pointerout", e => { if(e.target.closest(".pin") && lock < 0) setAct(-1); });
+  pinsEl.addEventListener("click", e => { const p = e.target.closest(".pin"); if(!p) return; const i = +p.dataset.i; lock = lock === i ? -1 : i; setAct(lock === -1 && matchMedia("(hover:none)").matches ? -1 : i); });
+  legend.addEventListener("pointerover", e => { const b = e.target.closest("li button"); if(b && lock < 0) setAct(+b.dataset.i); });
+  legend.addEventListener("pointerleave", () => { if(lock < 0) setAct(-1); });
+  legend.addEventListener("click", e => {
+    const b = e.target.closest("li button"); if(b){ const i = +b.dataset.i; lock = lock === i ? -1 : i; setAct(lock); return; }
+    if(e.target.closest("#vbook") && window.HV){ Object.assign(HV.state, ROOMS3D[key].book); HV.renderBook(); }
+  });
+  cv.addEventListener("pointermove", e => { const rc = cv.getBoundingClientRect(); ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1); hoverDirty = !dragging; if(down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) dragging = true; });
+  cv.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; dragging = false; });
+  cv.addEventListener("pointerup", () => {
+    if(!dragging){ const i = pick(); lock = i; setAct(i); }
+    down = null; dragging = false;
+  });
+  cv.addEventListener("pointerleave", () => { if(lock < 0) setAct(-1); });
+  ctr.addEventListener("start", () => { last = performance.now() / 1000; tw = null; });
+  function pick(){
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(hots.map(h => h.obj), true)[0]; if(!hit) return -1;
+    for(let o = hit.object; o; o = o.parent){ const i = hots.findIndex(h => h.obj === o); if(i >= 0) return i; }
+    return -1;
+  }
+  function zoom(f){
+    const off = cam.position.clone().sub(ctr.target), d0 = camFor(ROOMS3D[key]).distanceTo(new THREE.Vector3(...ROOMS3D[key].tgt));
+    off.setLength(clamp(off.length() * f, d0 * .5, d0 * 1.35));
+    tw = {fp:cam.position.clone(), ft:ctr.target.clone(), tp:ctr.target.clone().add(off), tt:ctr.target.clone(), t0:performance.now() / 1000, dur:.6};
+    last = performance.now() / 1000;
+  }
+  document.getElementById("zIn").onclick = () => zoom(.78);
+  document.getElementById("zOut").onclick = () => zoom(1.28);
+  document.getElementById("vtabs").addEventListener("click", e => { const b = e.target.closest("button"); if(b) build(b.dataset.r); });
+  addEventListener("hv:room", e => { if(ROOMS3D[e.detail]) build(e.detail); });
+
+  let vis = false;
+  size(); build("hall");
+  requestAnimationFrame(() => { cv.classList.add("on"); vload.classList.add("hide"); });
+
+  const yAxis = new THREE.Vector3(0, 1, 0);
+  function frame(){
+    requestAnimationFrame(frame);
+    const sr = stage.getBoundingClientRect(); vis = sr.bottom > -200 && sr.top < innerHeight + 200;
+    if(!vis || document.hidden) return;
+    const now = performance.now() / 1000;
+    room.children.forEach(c => { const k = clamp((now - builtAt - c.userData.delay) / .7, 0, 1); if(k < 1 || c.scale.x !== c.userData.s.x) c.scale.copy(c.userData.s).multiplyScalar(Math.max(.0001, RM ? 1 : easeBack(k))); });
+    if(!pinsEl.classList.contains("on") && now - builtAt > (RM ? 0 : 1.2 + room.children.length * .09)) pinsEl.classList.add("on");
+    if(tw){ const k = ease(clamp((now - tw.t0) / tw.dur, 0, 1)); cam.position.lerpVectors(tw.fp, tw.tp, k); ctr.target.lerpVectors(tw.ft, tw.tt, k); if(k >= 1){ tw = null; last = now; } }
+    else if(!RM && now - last > 3.5 && act < 0){
+      const az = ctr.getAzimuthalAngle(), want = home + Math.sin((now - last) * .22) * .5, off = cam.position.clone().sub(ctr.target);
+      off.applyAxisAngle(yAxis, (want - az) * .012); cam.position.copy(ctr.target).add(off);
+    }
+    ctr.update();
+    if(hoverDirty && lock < 0 && matchMedia("(hover:hover)").matches){ hoverDirty = false; const i = pick(); if(i !== act) setAct(i); cv.style.cursor = i >= 0 ? "pointer" : ""; }
+    if(helper.visible) helper.material.opacity = .55 + Math.sin(now * 5) * .3;
+    const pins = pinsEl.children;
+    for(let i = 0; i < hots.length; i++){
+      v.copy(hots[i].anchor).project(cam);
+      const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, off = v.z > 1 || x < 0 || x > W || y < 0 || y > H;
+      pins[i].style.transform = `translate(${x}px,${y}px)`; pins[i].classList.toggle("off", off);
+      if(i === act && innerWidth > 900){ const cw = card.offsetWidth, ch = card.offsetHeight, left = x + cw + 40 > W ? x - cw - 26 : x + 26; card.style.left = clamp(left, 12, W - cw - 12) + "px"; card.style.top = clamp(y - 24, 12, H - ch - 12) + "px"; }
+    }
+    comp.render();
+  }
+  frame();
+}
+
+if(glOK){
+  const st = document.getElementById("stage");
+  let started = false;
+  const tryTour = e => {
+    const want = e && e.type === "hv:room" ? e.detail : null;
+    if(started || (!want && st.getBoundingClientRect().top > innerHeight + 700)) return;
+    started = true; removeEventListener("scroll", tryTour);
+    try { initTour(); if(want) setTimeout(() => dispatchEvent(new CustomEvent("hv:room", {detail:want}))); } catch(e){ console.warn("tour 3D", e); document.getElementById("vload").textContent = "3D недоступен на этом устройстве"; }
+  };
+  addEventListener("scroll", tryTour, {passive:true}); addEventListener("hv:room", tryTour); tryTour();
+} else {
+  document.getElementById("vload").textContent = "3D недоступен на этом устройстве";
+}
+
+</script>
+</body>
+</html>
